@@ -1,23 +1,13 @@
 import store.Store;
-import java.util.Scanner;
+
+import command.CommandParser;
 public class Main {
     public static void main(String[] args){
-        Scanner sc = new Scanner(System.in);
         Store st = new Store();
-        for(int i=0;i<3;i++){
-            System.out.println("\nEnter key "+i+" :");
-            String key = sc.nextLine();
-            System.out.println("\nEnter value "+i+" :");
-            String val = sc.nextLine();
-            st.set(key,val);
+        CommandParser parser = new CommandParser(st);
+        String[] lines = {"set name bro", "get name", "del name", "get name", "del name", "HELLO"};
+        for(String s : lines){
+            System.out.println("["+s+"]  ->  "+parser.handle(s));
         }
-        System.out.println("\nEnter value to delete: ");
-        String val = sc.nextLine();
-        System.out.println(st.del(val));
-        
-        System.out.println("\nEnter key to get: ");
-        String key = sc.nextLine();
-        System.out.println(st.get(key));
-        
     }
 }
