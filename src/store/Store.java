@@ -1,8 +1,8 @@
 package store;
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Store {
-    private HashMap<String, String> data = new HashMap<>();
+    private ConcurrentHashMap<String, String> data = new ConcurrentHashMap<>();
      
     public void set(String key, String val){
         data.put(key,val);
@@ -12,8 +12,9 @@ public class Store {
         return data.get(key);
     }
     public boolean del(String val){
-        boolean x = data.containsKey(val);
-        data.remove(val);
-        return x;
+        if(data.remove(val)!=null){
+            return true;
+        }
+        else    return false;
     }
 }
