@@ -1,7 +1,14 @@
 # MiniRedis
-## How to run: Just compile through terminal and then run "nc localhost 6379".
-## Commands: SET key value , GET key , DEL key , EXPIRE key time(in sec) , TTL(total time left) key .
-## Design choices: Its bare-bones right now, will make it more functional in future.
+## How to run: 
+Just compile through terminal and then run "nc localhost 6379".
+## Commands: 
+-SET key value
+-GET key
+-DEL key
+-EXPIRE key time(in sec)
+-TTL(total time left) key 
+## Design choices: 
+Its bare-bones right now, will make it more functional in future.
 ## Limitations and future work
 - Data is lost on restart → add append-only file persistence.
 - One platform thread per client limits scaling → try virtual threads or Java NIO.
